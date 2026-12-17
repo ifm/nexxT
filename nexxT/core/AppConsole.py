@@ -104,7 +104,7 @@ def startNexT(cfgfile, active, execScripts, execCode, withGui, singleThreaded=Fa
         app.setApplicationName("nexxT")
         setupConsoleServices(config)
 
-    ActiveApplication.singleThreaded = singleThreaded
+    Services.getService("Configuration").setThreadModel(singleThreaded)
     PythonLibrary.disableUnloadHeuristic = disableUnloadHeuristic
 
     if cfgfile is not None:
