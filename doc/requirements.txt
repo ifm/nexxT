@@ -2,7 +2,7 @@
 Sphinx
 sphinx-rtd-theme
 sphinxcontrib-apidoc
-breathe
+breathe<5
 commonmark
 docutils
 recommonmark
