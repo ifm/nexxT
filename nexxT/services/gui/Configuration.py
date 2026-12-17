@@ -14,6 +14,7 @@ from nexxT.Qt.QtCore import (Qt, QSettings, QByteArray, QDataStream, QIODevice, 
 from nexxT.Qt.QtGui import QIcon, QKeySequence, QAction
 from nexxT.Qt.QtWidgets import (QTreeView, QStyle, QApplication, QFileDialog, QAbstractItemView, QMessageBox,
                                QHeaderView, QMenu, QDockWidget, QInputDialog)
+from nexxT.core.ActiveApplication import ActiveApplication
 from nexxT.interface import Services, FilterState
 from nexxT.core.Configuration import Configuration
 from nexxT.core.Application import Application
@@ -70,6 +71,10 @@ class MVCConfigurationGUI(MVCConfigurationBase):
                                      "Deinitialize", self)
         self.actDeactivate.setShortcut(QKeySequence(Qt.CTRL | Qt.Key_D))
         self.actDeactivate.triggered.connect(self.deactivate)
+        self.actThreadModel = QAction("Force single threaded operation")
+        self.actThreadModel.setCheckable(True)
+        self.actThreadModel.setChecked(ActiveApplication.singleThreaded)
+        self.actThreadModel.toggled.connect(super().setThreadModel)
 
         confMenu.addAction(self.actLoad)
         confMenu.addAction(self.actSave)
@@ -78,6 +83,8 @@ class MVCConfigurationGUI(MVCConfigurationBase):
         confMenu.addAction(self.actNew)
         confMenu.addAction(self.actActivate)
         confMenu.addAction(self.actDeactivate)
+        confMenu.addAction(self.actThreadModel)
+
         toolBar.addAction(self.actLoad)
         toolBar.addAction(self.actSave)
         toolBar.addAction(self.actReload)
@@ -451,6 +458,15 @@ class MVCConfigurationGUI(MVCConfigurationBase):
         pbsrv = Services.getService("PlaybackControl")
         MethodInvoker(pbsrv.startPlayback, Qt.QueuedConnection)
         self._disconnectSingleShotPlay()
+
+    def setThreadModel(self, singleThreaded):
+        """
+        Overwritten from SrcConfiguration.
+
+        :param enabled: if true, single threaded operation is performed.
+        """
+        if singleThreaded != self.actThreadModel.isChecked():
+            self.actThreadModel.setChecked(singleThreaded)
 
     def activeAppStateChange(self, newState):
         """

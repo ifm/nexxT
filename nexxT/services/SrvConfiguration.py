@@ -16,6 +16,7 @@ from nexxT.core.Exceptions import NexTRuntimeError
 from nexxT.core.ConfigFiles import ConfigFileLoader
 from nexxT.core.Configuration import Configuration
 from nexxT.core.Application import Application
+from nexxT.core.ActiveApplication import ActiveApplication
 from nexxT.core.CompositeFilter import CompositeFilter
 from nexxT.core.Variables import Variables
 from nexxT.core.Utils import assertMainThread, handleException, mainThread, MethodInvoker
@@ -956,6 +957,15 @@ class MVCConfigurationBase(QObject):
         :return:
         """
         self._configuration.activate(app)
+
+    @Slot(bool)
+    def setThreadModel(self, singleThreaded):
+        """
+        This slot can be used to change the thread model at runtime. Changes are respected for newly started apps.
+
+        :param singleThreaded: if true, single threaded operation is forced, otherwise multi-threading is enabled
+        """
+        ActiveApplication.singleThreaded = singleThreaded
 
     def appActivated(self, name, app): # pylint: disable=unused-argument
         """
