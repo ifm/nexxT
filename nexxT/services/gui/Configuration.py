@@ -459,14 +459,14 @@ class MVCConfigurationGUI(MVCConfigurationBase):
         MethodInvoker(pbsrv.startPlayback, Qt.QueuedConnection)
         self._disconnectSingleShotPlay()
 
-    def setThreadModel(self, enabled):
+    def setThreadModel(self, singleThreaded):
         """
         Overwritten from SrcConfiguration.
-        
+
         :param enabled: if true, single threaded operation is performed.
         """
-        if enabled != self.actThreadModel.isChecked():
-            self.actThreadModel.setChecked(enabled)
+        if singleThreaded != self.actThreadModel.isChecked():
+            self.actThreadModel.setChecked(singleThreaded)
 
     def activeAppStateChange(self, newState):
         """
